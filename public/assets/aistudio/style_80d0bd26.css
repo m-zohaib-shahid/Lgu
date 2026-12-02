@@ -1,0 +1,527 @@
+/* Name: YOUR NAME | Roll No: YOUR ROLL NO | LGU CS Open Day 2026 */
+
+/* ---------- 1. Variables and base (Lab 06/07) ---------- */
+:root {
+  --green: #0f4c3a;
+  --green-dark: #0a3528;
+  --gold: #c8962e;
+  --ink: #1d2623;
+  --paper: #f5f6f2;
+  --line: #cdd5cf;
+  --font: "Segoe UI", Roboto, Arial, sans-serif;
+  --font-head: Georgia, "Times New Roman", serif;
+  --space: 1rem;
+  --radius: 10px;
+  --max: 1100px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  line-height: 1.2;
+  color: var(--green);
+}
+
+h2 {
+  margin-top: 0;
+  padding-bottom: 0.3rem;
+  font-size: 1.7rem;
+  border-bottom: 3px solid var(--gold);
+}
+
+h3 {
+  margin: 0.6rem 0 0.4rem;
+  font-size: 1.25rem;
+}
+
+a {
+  color: var(--green);
+}
+
+a:hover,
+a:focus {
+  color: var(--gold);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- 2. Header, sticky navigation, footer bands ---------- */
+header {
+  position: sticky;           /* header and nav both stick: see notes */
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.6rem max(var(--space), calc((100% - var(--max)) / 2));
+  color: #fff;
+  background: var(--green);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+
+header p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #ecdcae;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+}
+
+.nav-toggle,
+.menu-btn {
+  display: none;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.4rem 0.8rem;
+  color: #fff;
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+.nav-list a:hover,
+.nav-list a:focus {
+  color: var(--ink);
+  background: var(--gold);
+}
+
+footer {
+  margin-top: 2rem;
+  padding: 1.5rem max(var(--space), calc((100% - var(--max)) / 2));
+  color: #fff;
+  background: var(--green-dark);
+}
+
+footer p {
+  margin: 0.25rem 0;
+}
+
+footer a {
+  color: #ecdcae;
+}
+
+/* ---------- 3. Layout: centred container, flex main + aside ---------- */
+.layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.5rem var(--space);
+}
+
+main {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+main section {
+  margin-bottom: 2.5rem;
+}
+
+#venue {
+  flex: 0 0 280px;
+}
+
+aside {
+  padding: var(--space);
+  background: #fff;
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+}
+
+address {
+  font-style: normal;
+}
+
+/* ---------- 4. About: floated figure + clearfix ---------- */
+.photo {
+  float: right;
+  max-width: 40%;
+  margin: 0 0 1rem 1.5rem;
+}
+
+figcaption {
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.clearfix::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+#about p:first-of-type::first-line {
+  font-weight: 600;
+}
+
+/* ---------- 5. Speaker cards: grid + flex column ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 3px 10px rgba(15, 76, 58, 0.12);
+}
+
+.card a {
+  align-self: flex-start;
+  margin-top: auto;
+  font-weight: 600;
+}
+
+.card img {
+  border-radius: 50%;
+}
+
+.card dt {
+  font-weight: 700;
+}
+
+.card dd {
+  margin: 0 0 0.4rem;
+}
+
+.card ol {
+  margin: 0 0 var(--space);
+  padding-left: 1.2rem;
+}
+
+.tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.1rem 0.7rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--green);
+  background: #e3ece6;
+  border-radius: var(--radius);
+}
+
+.tag::before {
+  content: "#";
+}
+
+.badge {
+  position: absolute;
+  top: -0.7rem;
+  right: 0.8rem;
+  z-index: 2;
+  padding: 0.15rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--gold);
+  border-radius: var(--radius);
+}
+
+/* ---------- 6. Table ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+caption {
+  padding: 0.4rem 0;
+  font-weight: 700;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+  border: 1px solid var(--line);
+}
+
+thead th {
+  color: #fff;
+  background: var(--green);
+}
+
+tbody th {
+  background: #e3ece6;
+}
+
+tfoot th,
+tfoot td {
+  font-weight: 700;
+  background: #f3ecd8;
+}
+
+/* ---------- 7. Forms ---------- */
+fieldset {
+  margin: 0 0 var(--space);
+  padding: var(--space);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+legend {
+  padding: 0 0.5rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+label {
+  display: block;
+  margin-top: 0.7rem;
+  font-weight: 600;
+}
+
+.group-lbl {
+  display: block;
+  margin-top: 0.7rem;
+  font-weight: 600;
+}
+
+.opts label {
+  display: inline;
+  margin: 0 0.9rem 0 0.2rem;
+  font-weight: 400;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+input[type="number"],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  padding: 0.5rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+input[type="email"] {
+  border-left: 4px solid var(--gold);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+}
+
+input[type="submit"],
+input[type="reset"] {
+  margin-top: var(--space);
+  margin-right: 0.5rem;
+  padding: 0.6rem 1.3rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: var(--green);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+input[type="reset"] {
+  color: var(--ink);
+  background: var(--line);
+}
+
+input[type="submit"]:hover {
+  background: var(--green-dark);
+}
+
+/* ---------- 8. Fixed back-to-top link ---------- */
+.to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  padding: 0.5rem 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--gold);
+  border-radius: var(--radius);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- 9. Responsive: tablet and phone ---------- */
+@media (max-width: 767.98px) {
+  .layout {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  #venue {
+    flex: none;
+  }
+
+  .menu-btn {
+    display: block;
+    padding: 0.4rem 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--gold);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+
+  .nav-toggle {
+    position: absolute;
+    display: block;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .nav-toggle:focus-visible + .menu-btn {
+    outline: 3px solid #fff;
+  }
+
+  .nav-list {
+    display: none;
+  }
+
+  .nav-toggle:checked ~ .nav-list {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 50;
+    min-width: 12rem;
+    padding: 0.5rem;
+    background: var(--green-dark);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    padding-bottom: 3.5rem;   /* keeps the fixed link off the footer text */
+  }
+
+  .to-top {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ---------- 10. Responsive: small phones ---------- */
+@media (max-width: 479.98px) {
+  header {
+    padding: 0.5rem 0.75rem;
+  }
+
+  header h1 {
+    font-size: 1.1rem;
+  }
+
+  header p {
+    font-size: 0.75rem;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+  }
+
+  .layout {
+    padding: 0.75rem;
+  }
+
+  fieldset {
+    padding: 0.75rem;
+  }
+
+  .photo {
+    float: none;
+    max-width: 100%;
+    margin: 0 0 1rem;
+  }
+
+  input:not([type="radio"]):not([type="checkbox"]),
+  select,
+  textarea {
+    width: 100%;
+    max-width: none;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+}

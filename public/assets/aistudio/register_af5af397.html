@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!-- Name: YOUR NAME | Roll No: YOUR ROLL NO -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register - LGU CS Open Day 2026</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="top">
+  <hgroup>
+    <h1>LGU CS Open Day 2026</h1>
+    <p>Meet the department. Meet your future.</p>
+  </hgroup>
+  <nav aria-label="Main menu">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="menu-btn">Menu</label>
+    <ul class="nav-list">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#speakers">Speakers</a></li>
+      <li><a href="index.html#schedule">Programme</a></li>
+      <li><a href="register.html">Register</a></li>
+      <li><a href="index.html#top">Top</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="layout">
+  <main>
+
+    <section id="register">
+      <h2>Register to visit</h2>
+      <form method="post" action="#">
+        <fieldset>
+          <legend>Visitor Details</legend>
+
+          <label for="fullname">Full name</label>
+          <input type="text" id="fullname" name="fullname" required minlength="3" maxlength="60">
+
+          <label for="rollno">Roll number</label>
+          <input type="text" id="rollno" name="rollno" required pattern="[A-Za-z0-9\-]{4,}" title="At least 4 letters, digits or hyphens">
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+
+          <label for="mobile">Mobile (11 digits)</label>
+          <input type="tel" id="mobile" name="mobile" required pattern="[0-9]{11}" title="Exactly 11 digits">
+
+          <label for="institution">Institution</label>
+          <input type="text" id="institution" name="institution" list="institutions">
+          <datalist id="institutions">
+            <option value="Lahore Garrison University"></option>
+            <option value="University of the Punjab"></option>
+            <option value="GC University Lahore"></option>
+            <option value="School or college"></option>
+          </datalist>
+
+          <label for="programme">Programme of interest</label>
+          <select id="programme" name="programme">
+            <option value="bscs">BS Computer Science</option>
+            <option value="bsse">BS Software Engineering</option>
+            <option value="bsit">BS Information Technology</option>
+            <option value="undecided">Not sure yet</option>
+          </select>
+        </fieldset>
+
+        <fieldset>
+          <legend>Visit Preferences</legend>
+
+          <div role="group" aria-labelledby="attending-lbl">
+            <span id="attending-lbl" class="group-lbl">Attending as</span>
+            <div class="opts">
+              <input type="radio" id="att-student" name="attending" value="student" required>
+              <label for="att-student">Student</label>
+              <input type="radio" id="att-teacher" name="attending" value="teacher">
+              <label for="att-teacher">Teacher</label>
+              <input type="radio" id="att-guest" name="attending" value="guest">
+              <label for="att-guest">Guest</label>
+            </div>
+          </div>
+
+          <div role="group" aria-labelledby="sessions-lbl">
+            <span id="sessions-lbl" class="group-lbl">Sessions</span>
+            <div class="opts">
+              <input type="checkbox" id="sess-morning" name="sessions" value="morning">
+              <label for="sess-morning">Morning</label>
+              <input type="checkbox" id="sess-afternoon" name="sessions" value="afternoon">
+              <label for="sess-afternoon">Afternoon</label>
+            </div>
+          </div>
+
+          <label for="visitdate">Visit date</label>
+          <input type="date" id="visitdate" name="visitdate" min="2026-12-15" max="2026-12-16">
+
+          <label for="arrival">Arrival time (09:00 to 16:00)</label>
+          <input type="time" id="arrival" name="arrival" min="09:00" max="16:00">
+
+          <label for="guests">Extra guests (0 to 3)</label>
+          <input type="number" id="guests" name="guests" min="0" max="3">
+
+          <label for="access">Access requirements</label>
+          <textarea id="access" name="access" rows="3"></textarea>
+        </fieldset>
+
+        <input type="submit" id="reg-submit" name="send" value="Submit">
+        <input type="reset" id="reg-reset" name="clear" value="Reset">
+      </form>
+    </section>
+
+    <section id="login">
+      <h2>Login</h2>
+      <form method="post" action="#">
+        <fieldset>
+          <legend>Returning visitor</legend>
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" name="email" required>
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" required>
+          <input type="submit" id="login-submit" name="login" value="Log in">
+        </fieldset>
+      </form>
+    </section>
+
+    <section id="feedback">
+      <h2>Contact and feedback</h2>
+      <form method="post" action="#">
+        <fieldset>
+          <legend>Send us a message</legend>
+          <label for="fb-name">Name</label>
+          <input type="text" id="fb-name" name="name" required>
+          <label for="fb-email">Email</label>
+          <input type="email" id="fb-email" name="email" required>
+          <label for="fb-message">Message</label>
+          <textarea id="fb-message" name="message" rows="4" required></textarea>
+          <input type="submit" id="fb-submit" name="feedback" value="Send feedback">
+        </fieldset>
+      </form>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <p>&copy; 2026 Department of Computer Science, Lahore Garrison University</p>
+  <p>Contact: <a href="mailto:cs.openday@lgu.edu.pk">cs.openday@lgu.edu.pk</a> &mdash; <a href="#top">Back to the top</a></p>
+  <a href="#top" class="to-top">Back to top</a>
+</footer>
+
+</body>
+</html>

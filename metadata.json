@@ -1,0 +1,8 @@
+{
+  "name": "LGU CS Open Day 2026",
+  "description": "Official event showcase, programme schedule, and visitor pass registration portal for the Department of Computer Science Open Day 2026 at Lahore Garrison University.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
