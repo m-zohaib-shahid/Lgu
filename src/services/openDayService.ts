@@ -117,7 +117,7 @@ export async function signUpVisitorAccount(params: {
       user: null,
       session: null,
       needsEmailConfirmation: false,
-      error: 'Database service is not configured.',
+      error: 'Supabase environment variables are missing in this deployment. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in Vercel Settings -> Environment Variables and redeploy.',
     };
   }
 
@@ -161,7 +161,7 @@ export async function signInVisitorAccount(params: {
     return {
       user: null,
       session: null,
-      error: 'Database service is not configured.',
+      error: 'Supabase environment variables are missing in this deployment. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in Vercel Settings -> Environment Variables and redeploy.',
     };
   }
 
@@ -187,7 +187,7 @@ export async function signInVisitorAccount(params: {
 export async function resendVerificationEmail(
   email: string
 ): Promise<{ ok: boolean; error?: string }> {
-  if (!supabase) return { ok: false, error: 'Database service is not configured.' };
+  if (!supabase) return { ok: false, error: 'Supabase environment variables are missing in this deployment. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in Vercel Settings -> Environment Variables and redeploy.' };
   const { error } = await supabase.auth.resend({
     type: 'signup',
     email: email.trim().toLowerCase(),
@@ -200,7 +200,7 @@ export async function resendVerificationEmail(
 export async function sendPasswordReset(
   email: string
 ): Promise<{ ok: boolean; error?: string }> {
-  if (!supabase) return { ok: false, error: 'Database service is not configured.' };
+  if (!supabase) return { ok: false, error: 'Supabase environment variables are missing in this deployment. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in Vercel Settings -> Environment Variables and redeploy.' };
   const { error } = await supabase.auth.resetPasswordForEmail(
     email.trim().toLowerCase(),
     { redirectTo: `${window.location.origin}/#register` }
@@ -238,7 +238,7 @@ export async function saveMyRegistration(
   entry: Omit<VisitorRegistration, 'id' | 'userId' | 'createdAt' | 'updatedAt'>
 ): Promise<{ registration: VisitorRegistration | null; error?: string }> {
   if (!supabase) {
-    return { registration: null, error: 'Database service is not configured.' };
+    return { registration: null, error: 'Supabase environment variables are missing in this deployment. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in Vercel Settings -> Environment Variables and redeploy.' };
   }
 
   const payload = {
@@ -326,7 +326,7 @@ export async function submitVisitorFeedback(params: {
   message: string;
 }): Promise<{ ok: boolean; error?: string }> {
   if (!supabase) {
-    return { ok: false, error: 'Database service is not configured.' };
+    return { ok: false, error: 'Supabase environment variables are missing in this deployment. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in Vercel Settings -> Environment Variables and redeploy.' };
   }
 
   const { error } = await supabase.from('feedback').insert({
